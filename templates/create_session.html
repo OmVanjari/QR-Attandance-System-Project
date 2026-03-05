@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Create Session - QR-Attendance Hub{% endblock %}
+{% block extra_css %}
+<style>
+    .form-card { background: white; border-radius: 20px; box-shadow: 0 15px 40px rgba(102,126,234,0.2); border: none; animation: slideUp 0.5s; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .form-header { background: var(--primary-gradient); color: white; padding: 30px; text-align: center; border-radius: 20px 20px 0 0; }
+    .form-header i { font-size: 3rem; margin-bottom: 10px; }
+    .form-control, .form-select { border-radius: 15px; padding: 12px 20px; border: 2px solid #e0e0e0; transition: all 0.3s; }
+    .form-control:focus, .form-select:focus { border-color: #667eea; box-shadow: 0 0 0 0.2rem rgba(102,126,234,0.25); }
+    .form-label { font-weight: 600; color: #333; margin-bottom: 8px; }
+    .btn-submit { border-radius: 25px; padding: 12px; font-weight: 600; background: var(--primary-gradient); border: none; }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(102,126,234,0.4); }
+</style>
+{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card form-card">
+            <div class="form-header">
+                <i class="fas fa-calendar-plus"></i>
+                <h2 class="mb-0">Create Class Session</h2>
+                <p class="mb-0 opacity-75">Schedule a new attendance session</p>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="subject_id" class="form-label"><i class="fas fa-book me-2 text-primary"></i>Subject</label>
+                        <select class="form-select" id="subject_id" name="subject_id" required>
+                            <option value="">Select Subject</option>
+                            {% for subject in subjects %}
+                                <option value="{{ subject.id }}">{{ subject.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label for="date" class="form-label"><i class="fas fa-calendar me-2 text-primary"></i>Date</label>
+                        <input type="date" class="form-control" id="date" name="date" required>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label for="start_time" class="form-label"><i class="fas fa-clock me-2 text-primary"></i>Start Time</label>
+                            <input type="time" class="form-control" id="start_time" name="start_time" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label for="end_time" class="form-label"><i class="fas fa-clock me-2 text-primary"></i>End Time</label>
+                            <input type="time" class="form-control" id="end_time" name="end_time" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-submit btn-primary w-100"><i class="fas fa-plus-circle me-2"></i>Create Session</button>
+                </form>
+                <div class="mt-4 text-center">
+                    <a href="{{ url_for('teacher_dashboard') }}" class="text-decoration-none"><i class="fas fa-arrow-left me-2"></i>Back to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+{% block title %}Teacher Dashboard - QR-Attendance Hub{% endblock %}
+{% block extra_css %}
+<style>
+    .dash-card { background: white; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: none; transition: all 0.3s; animation: fadeIn 0.6s; }
+    .dash-card:hover { transform: translateY(-5px); box-shadow: 0 15px 40px rgba(0,0,0,0.15); }
+    .stat-card { background: var(--primary-gradient); color: white; border-radius: 15px; padding: 20px; text-align: center; }
+    .stat-card i { font-size: 2.5rem; margin-bottom: 10px; }
+    .stat-card h3 { font-size: 2rem; font-weight: 700; margin: 10px 0; }
+    .card-header { background: var(--primary-gradient); color: white; border-radius: 20px 20px 0 0 !important; padding: 20px; }
+    .table { border-radius: 10px; overflow: hidden; }
+    .badge { padding: 8px 15px; border-radius: 20px; }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+</style>
+{% endblock %}
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <div class="dash-card">
+            <div class="card-body">
+                <h1 class="mb-0"><i class="fas fa-chalkboard-teacher me-2 text-primary"></i>Teacher Dashboard</h1>
+                <p class="text-muted mb-0">Manage your classes and track attendance</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="stat-card">
+            <i class="fas fa-chart-line"></i>
+            <h3>{{ active_sessions|default(0) }}</h3>
+            <p class="mb-0">Active Sessions</p>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="dash-card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h2 class="mb-0"><i class="fas fa-book-open me-2"></i>Your Subjects</h2>
+                <a href="{{ url_for('add_subject') }}" class="btn btn-light"><i class="fas fa-plus me-1"></i>Add New</a>
+            </div>
+            <div class="card-body">
+                {% if subjects %}
+                    <ul class="list-group list-group-flush">
+                        {% for subject in subjects %}
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                <span><i class="fas fa-tag me-2 text-primary"></i>{{ subject.name }}</span>
+                                <span class="badge bg-light text-dark">ID: {{ subject.id }}</span>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <div class="text-center text-muted py-4">
+                        <i class="fas fa-book fa-3x mb-3 opacity-50"></i>
+                        <p>No subjects yet. <a href="{{ url_for('add_subject') }}">Add one!</a></p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="dash-card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h2 class="mb-0"><i class="fas fa-clock me-2"></i>Your Sessions</h2>
+                <a href="{{ url_for('create_session') }}" class="btn btn-light"><i class="fas fa-plus me-1"></i>Create New</a>
+            </div>
+            <div class="card-body">
+                <div class="row mb-3">
+                    <div class="col-md-3">
+                        <select class="form-select" id="subjectFilter">
+                            <option value="">All Subjects</option>
+                            {% for subject in subjects %}
+                                <option value="{{ subject.id }}">{{ subject.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <input type="date" class="form-control" id="dateFilter" value="{{ today|default('') }}">
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-outline-secondary w-100" onclick="filterSessions()"><i class="fas fa-search me-1"></i>Filter</button>
+                    </div>
+                    <div class="col-md-3">
+                        <button class="btn btn-outline-danger w-100" onclick="clearFilters()"><i class="fas fa-times me-1"></i>Clear</button>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>Subject</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Attendees</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% if sessions %}
+                                {% for ses in sessions %}
+                                    <tr data-subject="{{ ses.subject.id }}" data-date="{{ ses.date.strftime('%Y-%m-%d') }}">
+                                        <td><i class="fas fa-book me-1 text-primary"></i>{{ ses.subject.name }}</td>
+                                        <td>{{ ses.date.strftime('%Y-%m-%d') }}</td>
+                                        <td>{{ ses.start_time }} - {{ ses.end_time }}</td>
+                                        <td><span class="badge {{ 'bg-success' if ses.attendee_count > 0 else 'bg-warning' }}">{{ ses.attendee_count }}</span></td>
+                                        <td><span class="badge {{ 'bg-success' if ses.is_active else 'bg-danger' }}">{{ 'Active' if ses.is_active else 'Expired' }}</span></td>
+                                        <td>
+                                            <a href="{{ url_for('generate_qr', session_id=ses.id) }}" class="btn btn-success btn-sm me-1"><i class="fas fa-qrcode"></i></a>
+                                            <a href="{{ url_for('export_csv', session_id=ses.id) }}" class="btn btn-warning btn-sm"><i class="fas fa-download"></i></a>
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            {% else %}
+                                <tr>
+                                    <td colspan="6" class="text-center text-muted py-4">
+                                        <i class="fas fa-calendar-times fa-3x mb-3 opacity-50"></i>
+                                        <p>No sessions yet. <a href="{{ url_for('create_session') }}">Create one!</a></p>
+                                    </td>
+                                </tr>
+                            {% endif %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function filterSessions() {
+        const subjectId = document.getElementById('subjectFilter').value;
+        const date = document.getElementById('dateFilter').value;
+        const rows = document.querySelectorAll('tbody tr');
+        rows.forEach(row => {
+            const subjectCell = row.dataset.subject;
+            const dateCell = row.dataset.date;
+            let show = true;
+            if (subjectId && subjectId !== '' && subjectCell !== subjectId) show = false;
+            if (date && date !== '' && dateCell !== date) show = false;
+            row.style.display = show ? '' : 'none';
+        });
+    }
+    function clearFilters() {
+        document.getElementById('subjectFilter').value = '';
+        document.getElementById('dateFilter').value = '';
+        const rows = document.querySelectorAll('tbody tr');
+        rows.forEach(row => row.style.display = '');
+    }
+</script>
+{% endblock %}

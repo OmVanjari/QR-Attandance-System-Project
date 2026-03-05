@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Add Subject - QR-Attendance Hub{% endblock %}
+{% block extra_css %}
+<style>
+    .form-card { background: white; border-radius: 20px; box-shadow: 0 15px 40px rgba(102,126,234,0.2); border: none; animation: slideUp 0.5s; }
+    @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .form-header { background: var(--success-gradient); color: white; padding: 30px; text-align: center; border-radius: 20px 20px 0 0; }
+    .form-header i { font-size: 3rem; margin-bottom: 10px; }
+    .form-control { border-radius: 15px; padding: 12px 20px; border: 2px solid #e0e0e0; transition: all 0.3s; }
+    .form-control:focus { border-color: #4facfe; box-shadow: 0 0 0 0.2rem rgba(79,172,254,0.25); }
+    .btn-submit { border-radius: 25px; padding: 12px; font-weight: 600; background: var(--success-gradient); border: none; }
+    .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(79,172,254,0.4); }
+</style>
+{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card form-card">
+            <div class="form-header">
+                <i class="fas fa-book-medical"></i>
+                <h2 class="mb-0">Add New Subject</h2>
+                <p class="mb-0 opacity-75">Create a subject for your classes</p>
+            </div>
+            <div class="card-body p-4">
+                <form method="POST">
+                    <div class="mb-4">
+                        <label for="name" class="form-label"><i class="fas fa-tag me-2 text-info"></i>Subject Name</label>
+                        <input type="text" class="form-control" id="name" name="name" placeholder="e.g., Mathematics, Physics" required>
+                    </div>
+                    <button type="submit" class="btn btn-submit btn-info w-100"><i class="fas fa-plus-circle me-2"></i>Add Subject</button>
+                </form>
+                <div class="mt-4 text-center">
+                    <a href="{{ url_for('teacher_dashboard') }}" class="text-decoration-none"><i class="fas fa-arrow-left me-2"></i>Back to Dashboard</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

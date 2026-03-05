@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block extra_css %}
+<style>
+    .hero { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 80px 0; border-radius: 20px; margin-bottom: 50px; box-shadow: 0 20px 60px rgba(102,126,234,0.3); animation: heroFade 1s; }
+    @keyframes heroFade { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+    .hero h1 { font-size: 3.5rem; font-weight: 700; margin-bottom: 20px; }
+    .hero p { font-size: 1.3rem; margin-bottom: 30px; opacity: 0.95; }
+    .feature-card { background: white; border-radius: 20px; padding: 40px 30px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.1); transition: all 0.4s; border: none; height: 100%; animation: cardPop 0.6s; }
+    .feature-card:hover { transform: translateY(-10px); box-shadow: 0 20px 50px rgba(102,126,234,0.3); }
+    @keyframes cardPop { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+    .feature-icon { font-size: 3.5rem; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 20px; }
+    .feature-card h3 { font-weight: 600; margin-bottom: 15px; color: #333; }
+    .feature-card p { color: #666; line-height: 1.6; }
+    .cta-btn { padding: 15px 40px; font-size: 1.1rem; margin: 10px; }
+    @media (max-width: 768px) { .hero h1 { font-size: 2.5rem; } .hero p { font-size: 1.1rem; } }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hero text-center">
+    <div class="container">
+        <i class="fas fa-qrcode" style="font-size: 5rem; margin-bottom: 20px;"></i>
+        <h1>Welcome to QR-Attendance Hub</h1>
+        <p>Revolutionize attendance tracking with instant QR code scanning</p>
+        <div class="mt-4">
+            <a href="{{ url_for('login') }}" class="btn btn-light btn-lg cta-btn"><i class="fas fa-sign-in-alt me-2"></i>Log In</a>
+            <a href="{{ url_for('signup') }}" class="btn btn-outline-light btn-lg cta-btn"><i class="fas fa-user-plus me-2"></i>Sign Up</a>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-5">
+    <div class="col-md-4">
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-bolt"></i></div>
+            <h3>Lightning Fast</h3>
+            <p>Mark attendance in seconds with QR code scanning. No more manual roll calls.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+            <h3>Secure & Reliable</h3>
+            <p>Advanced security measures ensure accurate and tamper-proof attendance records.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="feature-card">
+            <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+            <h3>Real-time Analytics</h3>
+            <p>Track attendance patterns and generate insightful reports instantly.</p>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-6">
+        <div class="feature-card text-start">
+            <h3><i class="fas fa-chalkboard-teacher me-2" style="color: #667eea;"></i>For Teachers</h3>
+            <ul class="list-unstyled mt-3">
+                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Generate unique QR codes for each class</li>
+                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Monitor attendance in real-time</li>
+                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Export detailed attendance reports</li>
+            </ul>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="feature-card text-start">
+            <h3><i class="fas fa-user-graduate me-2" style="color: #764ba2;"></i>For Students</h3>
+            <ul class="list-unstyled mt-3">
+                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Quick attendance marking via QR scan</li>
+                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>View your attendance history</li>
+                <li class="mb-2"><i class="fas fa-check-circle text-success me-2"></i>Never miss a class notification</li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}
